@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17172E">
+  <meta name="description" content="Jawab delapan pertanyaan BelajarPas untuk mengamati kecenderungan cara belajarmu.">
+  <title>Kuis Cara Belajar — BelajarPas</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/pixel.js" defer></script>
+  <script src="../js/questions.js" defer></script>
+  <script src="../js/app.js" defer></script>
+</head>
+<body id="quiz-app" class="quiz-page">
+  <header class="quiz-header"><div class="container quiz-header-inner"><a class="brand" href="../index.html" data-utm-link aria-label="Kembali ke BelajarPas"><span class="brand-mark" aria-hidden="true">b<span>.</span></span><span>BelajarPas</span></a><p>LEARNING STYLE QUIZ <span>·</span> 001</p><a class="quiz-back" href="../index.html" data-utm-link><span aria-hidden="true">←</span> Beranda</a></div></header>
+  <main class="quiz-main"><div class="container quiz-container">
+    <section id="screen-intro" class="screen is-active" aria-labelledby="intro-title"><div class="quiz-intro"><div class="intro-side-mark" aria-hidden="true">BP<br>LAB<br><i>01</i></div><p class="section-kicker">BELAJARPAS QUIZ / 8 PERTANYAAN</p><h1 id="intro-title">Temukan <span>ritme</span><br>belajarmu.</h1><p class="intro-desc">Jawab berdasarkan kebiasaanmu menerima informasi. Hasilnya bisa jadi awal untuk mencoba cara belajar yang berbeda.</p><div class="intro-stats"><span><b>08</b> pertanyaan</span><span><b>~3</b> menit</span><span><b>01</b> hasil personal</span></div><button id="btn-start-quiz" class="button button-lime" type="button">Mulai kuis <span aria-hidden="true">↗</span></button><p class="intro-footnote">Tidak ada jawaban benar atau salah. Pilih yang terasa paling dekat.</p><div class="intro-spark intro-spark-one" aria-hidden="true">✳</div><div class="intro-spark intro-spark-two" aria-hidden="true">+</div></div></section>
+
+    <section id="screen-quiz" class="screen" aria-labelledby="question-text"><div class="question-top"><div class="progress-label-wrap"><span class="section-kicker">LEARNING PREFERENCE QUIZ</span><span id="progress-label" class="progress-label">QUESTION 01 OF 08</span></div><div class="progress-count"><strong id="progress-percent">13%</strong><span>COMPLETE</span></div><div class="progress-track" role="progressbar" aria-label="Progres kuis" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><div id="progress-fill" class="progress-fill"></div></div></div>
+      <div class="question-layout"><div class="question-index-wrap"><span id="question-badge" class="question-number-badge">01</span><span class="question-index-caption">PILIH<br>SATU</span></div><div class="question-content"><p class="section-kicker">APA YANG BIASANYA MEMBANTUMU?</p><h1 id="question-text" class="question-title">Memuat pertanyaan...</h1><div id="options-container" class="options-list" role="radiogroup" aria-labelledby="question-text"></div><div class="quiz-actions"><button id="btn-prev" class="text-button" type="button" disabled><span aria-hidden="true">←</span> Sebelumnya</button><button id="btn-next" class="button button-lime" type="button" disabled>Selanjutnya <span aria-hidden="true">→</span></button></div></div></div>
+    </section>
+
+    <section id="screen-form" class="screen" aria-labelledby="form-title"><div class="form-layout"><p class="section-kicker">08 JAWABAN TERKUMPUL <span class="lime-dot">●</span></p><h1 id="form-title">Sedikit lagi<br><span>menuju hasilmu.</span></h1><p class="intro-desc">Masukkan nama dan email agar hasil kuis bisa ditampilkan.</p><form id="lead-form" class="lead-form" novalidate><div class="form-group"><label for="input-name" class="form-label">Nama</label><input type="text" id="input-name" name="fullName" class="form-input" autocomplete="name" required aria-describedby="error-name"><p id="error-name" class="form-error" role="alert"></p></div><div class="form-group"><label for="input-email" class="form-label">Email</label><input type="email" id="input-email" name="email" class="form-input" autocomplete="email" required aria-describedby="error-email"><p id="error-email" class="form-error" role="alert"></p></div><p class="privacy-note">Informasi ini hanya digunakan untuk menampilkan hasil di halaman ini.</p><div class="quiz-actions"><button id="btn-back-to-quiz" class="text-button" type="button"><span aria-hidden="true">←</span> Kembali ke soal</button><button id="btn-submit-form" class="button button-lime" type="submit">Lihat hasil <span aria-hidden="true">↗</span></button></div></form><div class="form-decoration" aria-hidden="true"><span></span><i>?</i></div></div></section>
+
+    <section id="screen-result" class="screen" aria-labelledby="result-title"><div class="result-layout"><div class="result-heading"><p class="section-kicker">YOUR RESULT / BELAJARPAS</p><p id="result-greeting" class="result-greeting">Halo!</p><h1 id="result-title" class="result-title">Ritme belajarmu</h1><div id="result-badge" class="result-category-badge">Preferensi belajar</div><div class="result-stamp" aria-hidden="true">BP<br>LAB<br><span>✳</span></div></div><div class="result-grid"><div id="result-profiles" class="result-profiles"></div><div class="result-score"><div class="score-heading"><p class="section-kicker">YOUR ANSWER MAP</p><span>01—08</span></div><div id="result-bars" class="score-bars" aria-label="Rincian skor cara belajar"></div><div class="score-legend"><span><i class="legend-visual"></i>Visual</span><span><i class="legend-auditory"></i>Auditory</span><span><i class="legend-kinesthetic"></i>Kinesthetic</span></div></div></div><div class="disclaimer-box"><span class="disclaimer-mark" aria-hidden="true">i</span><p>Hasil ini merupakan gambaran preferensi belajar, bukan diagnosis atau penilaian kemampuan. Kamu tetap bisa menggunakan beragam cara sesuai materi dan kebutuhan.</p></div><div class="result-actions"><button id="btn-retake" class="text-button" type="button"><span aria-hidden="true">↻</span> Ulangi kuis</button><button id="btn-share" class="button button-lime" type="button">Bagikan hasil <span aria-hidden="true">↗</span></button></div></div></section>
+  </div></main>
+  <footer class="quiz-footer"><div class="container"><span>BELAJARPAS / LEARNING LAB</span><a href="../index.html" data-utm-link>KEMBALI KE HALAMAN AWAL ↗</a></div></footer>
+  <div id="bp-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
