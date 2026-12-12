@@ -296,17 +296,21 @@
         async function shareResult() {
             if (!state.lastResult) return;
             const res = state.lastResult;
+            const shareUrl = new URL('../hasil/', global.location.href);
+            shareUrl.searchParams.set('v', String(res.counts.V));
+            shareUrl.searchParams.set('a', String(res.counts.A));
+            shareUrl.searchParams.set('k', String(res.counts.K));
             const summaryText = [
-                `Hasil Gaya Belajarku di BelajarPas: ${res.headlineLabel}!`,
-                `Visual: ${res.counts.V}/8 | Auditori: ${res.counts.A}/8 | Kinestetik: ${res.counts.K}/8`,
-                'Kenali cara belajarmu juga di BelajarPas.',
+                `Hasil kuis BelajarPas: ${res.headlineLabel}.`,
+                shareUrl.toString(),
             ].join('\n');
 
             if (global.navigator && typeof global.navigator.share === 'function') {
                 try {
                     await global.navigator.share({
                         title: 'Hasil Gaya Belajarku — BelajarPas',
-                        text: summaryText,
+                        text: `Hasil kuis BelajarPas: ${res.headlineLabel}.`,
+                        url: shareUrl.toString(),
                     });
                     return;
                 } catch (err) {
@@ -318,7 +322,7 @@
             try {
                 if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
                     await global.navigator.clipboard.writeText(summaryText);
-                    showToast('Hasil kuis berhasil disalin ke clipboard!');
+                    showToast('Tautan hasil berhasil disalin!');
                     return;
                 }
             } catch (err) {
@@ -334,7 +338,7 @@
             temp.select();
             try {
                 document.execCommand('copy');
-                showToast('Hasil kuis berhasil disalin ke clipboard!');
+                showToast('Tautan hasil berhasil disalin!');
             } catch (err) {
                 showToast('Tidak dapat menyalin otomatis. Silakan salin manual.');
             }
